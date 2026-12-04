@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Capa — Se o Céu Tivesse um Nome Seria o Seu</title>
+<style>
+  @font-face { font-family: "Cormorant"; font-weight: 300; font-style: normal; src: url(cormorant-garamond-latin-300-normal.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 300; font-style: italic; src: url(cormorant-garamond-latin-300-italic.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 400; font-style: normal; src: url(cormorant-garamond-latin-400-normal.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 400; font-style: italic; src: url(cormorant-garamond-latin-400-italic.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 500; font-style: normal; src: url(cormorant-garamond-latin-500-normal.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; src: url(cormorant-garamond-latin-500-italic.woff2); }
+
+  html, body { margin: 0; padding: 0; background: #0b0f22; }
+  /* 14 x 21 cm — mesmo formato do miolo */
+  .cover {
+    position: relative; width: 700px; height: 1050px; overflow: hidden;
+    background:
+      radial-gradient(120% 55% at 50% 108%, #f2b880 0%, #d27a68 18%, #7a4a7c 38%, rgba(40,36,90,0) 62%),
+      linear-gradient(180deg, #060a1c 0%, #0d1534 38%, #1b2350 66%, #3a2f63 100%);
+    font-family: "Cormorant", serif; color: #f3ead9;
+  }
+  canvas, svg { position: absolute; inset: 0; width: 700px; height: 1050px; }
+
+  .top {
+    position: absolute; top: 132px; left: 0; right: 0; text-align: center;
+  }
+  .l1 {
+    font-weight: 400; font-size: 27px; letter-spacing: 0.42em; padding-left: 0.42em;
+    color: #e9dcc3;
+  }
+  .l2 {
+    margin-top: 6px; font-weight: 400; font-size: 27px; letter-spacing: 0.42em; padding-left: 0.42em;
+    color: #e9dcc3;
+  }
+  .rule { width: 46px; height: 1px; margin: 34px auto 28px; background: rgba(233,220,195,.55); }
+  .l3 {
+    font-style: italic; font-weight: 300; font-size: 92px; line-height: 1;
+    color: #fbf3e4; letter-spacing: 0.01em;
+    text-shadow: 0 0 34px rgba(255,214,170,.28);
+  }
+  .author {
+    position: absolute; bottom: 70px; left: 0; right: 0; text-align: center;
+    font-weight: 500; font-size: 21px; letter-spacing: 0.38em; padding-left: 0.38em;
+    color: #fbf0de; text-transform: uppercase; text-shadow: 0 1px 12px rgba(60,20,40,.35);
+  }
+  .genre {
+    position: absolute; bottom: 112px; left: 0; right: 0; text-align: center;
+    font-style: italic; font-size: 17px; letter-spacing: .06em; color: rgba(251,240,222,.8);
+  }
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+  <canvas id="sky" width="1400" height="2100"></canvas>
+
+  <svg viewBox="0 0 700 1050" aria-hidden="true">
+    <defs>
+      <linearGradient id="tail" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff4dc" stop-opacity="0"/>
+        <stop offset=".75" stop-color="#fff1d6" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="1"/>
+      </linearGradient>
+      <radialGradient id="head">
+        <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+        <stop offset=".25" stop-color="#fff3dc" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+
+    <!-- constelação discreta -->
+    <g stroke="rgba(243,234,217,.22)" stroke-width=".7" fill="none">
+      <polyline points="118,560 168,604 232,592 276,640 262,700"/>
+      <polyline points="232,592 214,532"/>
+    </g>
+    <g fill="#fbf3e4">
+      <circle cx="118" cy="560" r="2.2"/><circle cx="168" cy="604" r="1.6"/>
+      <circle cx="232" cy="592" r="2.6"/><circle cx="276" cy="640" r="1.8"/>
+      <circle cx="262" cy="700" r="2.1"/><circle cx="214" cy="532" r="1.5"/>
+    </g>
+
+    <!-- cometa -->
+    <g transform="translate(560 498) rotate(152)">
+      <path d="M -330 0 Q -160 -3 0 -4.5 L 0 4.5 Q -160 3 -330 0 Z" fill="url(#tail)" filter="url(#soft)" opacity=".9"/>
+      <path d="M -250 0 Q -120 -1 0 -1.4 L 0 1.4 Q -120 1 -250 0 Z" fill="url(#tail)"/>
+      <circle r="22" fill="url(#head)" filter="url(#glow)"/>
+      <circle r="3.4" fill="#fff"/>
+    </g>
+  </svg>
+
+  <div class="top">
+    <div class="l1">SE O CÉU TIVESSE</div>
+    <div class="l2">UM NOME</div>
+    <div class="rule"></div>
+    <div class="l3">seria o seu</div>
+  </div>
+
+  <div class="genre">poemas e prosas de amor</div>
+  <div class="author">Danilson Cardoso</div>
+</div>
+
+<script>
+  // céu estrelado com semente fixa (sempre o mesmo resultado)
+  let s = 20250121;
+  const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const c = document.getElementById('sky'), g = c.getContext('2d');
+  g.scale(2, 2);
+  const W = 700, H = 1050;
+  for (let i = 0; i < 900; i++) {
+    const x = rnd() * W, y = Math.pow(rnd(), 1.35) * H * 0.86;
+    const fade = 1 - y / (H * 0.86);
+    const big = rnd() < 0.035;
+    const r = big ? 0.9 + rnd() * 1.1 : 0.25 + rnd() * 0.6;
+    const a = (0.25 + rnd() * 0.75) * (0.25 + 0.75 * fade);
+    const warm = rnd() < 0.3;
+    g.fillStyle = warm ? `rgba(255,226,190,${a})` : `rgba(230,236,255,${a})`;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    if (big) {
+      const grd = g.createRadialGradient(x, y, 0, x, y, r * 6);
+      grd.addColorStop(0, `rgba(255,245,225,${a * 0.35})`); grd.addColorStop(1, 'rgba(255,245,225,0)');
+      g.fillStyle = grd; g.beginPath(); g.arc(x, y, r * 6, 0, Math.PI * 2); g.fill();
+    }
+  }
+  // poeira da via láctea, em diagonal
+  for (let i = 0; i < 2600; i++) {
+    const t = rnd(), off = (rnd() - 0.5) * (rnd() * 150);
+    const x = -40 + t * 780 + off * 0.5, y = 80 + t * 520 + off;
+    g.fillStyle = `rgba(210,215,255,${0.05 + rnd() * 0.18})`;
+    g.fillRect(x, y, 0.6, 0.6);
+  }
+</script>
+</body>
+</html>
