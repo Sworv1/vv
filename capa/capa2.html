@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Capa 2 — Se o Céu Tivesse um Nome Seria o Seu</title>
+<style>
+  @font-face { font-family: "Cormorant"; font-weight: 300; font-style: normal; src: url(cormorant-garamond-latin-300-normal.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 300; font-style: italic; src: url(cormorant-garamond-latin-300-italic.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 400; font-style: normal; src: url(cormorant-garamond-latin-400-normal.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 400; font-style: italic; src: url(cormorant-garamond-latin-400-italic.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 500; font-style: normal; src: url(cormorant-garamond-latin-500-normal.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; src: url(cormorant-garamond-latin-500-italic.woff2); }
+
+  html, body { margin: 0; padding: 0; background: #ddd; }
+  .cover {
+    position: relative; width: 700px; height: 1050px; overflow: hidden;
+    background: radial-gradient(90% 70% at 50% 40%, #f6efe2 0%, #efe4d0 70%, #e6d7bd 100%);
+    font-family: "Cormorant", serif; color: #1f2340;
+  }
+  canvas { position: absolute; inset: 0; width: 700px; height: 1050px; }
+  svg { position: absolute; inset: 0; width: 700px; height: 1050px; }
+
+  .frame { position: absolute; inset: 26px; border: 1px solid rgba(31,35,64,.28); }
+
+  .top { position: absolute; top: 86px; left: 0; right: 0; text-align: center; }
+  .l1 { font-weight: 500; font-size: 19px; letter-spacing: .5em; padding-left: .5em; color: #1f2340; }
+
+  .bottom { position: absolute; top: 768px; left: 0; right: 0; text-align: center; }
+  .t1 { font-weight: 400; font-size: 46px; line-height: 1.08; letter-spacing: .01em; color: #1f2340; }
+  .t2 { font-style: italic; font-weight: 400; font-size: 68px; line-height: 1.05; color: #b4553a; margin-top: 2px; }
+  .orn { margin: 26px auto 0; font-size: 16px; color: #b4553a; letter-spacing: .6em; padding-left: .6em; }
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+  <canvas id="c" width="1400" height="2100"></canvas>
+  <div class="frame"></div>
+
+  <svg viewBox="0 0 700 1050" aria-hidden="true">
+    <defs>
+      <linearGradient id="tail" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff4dc" stop-opacity="0"/>
+        <stop offset=".8" stop-color="#fff1d6" stop-opacity=".6"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+      </linearGradient>
+      <radialGradient id="head">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset=".3" stop-color="#fff3dc" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="1.8"/></filter>
+      <filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+      <clipPath id="disc"><circle cx="350" cy="420" r="232"/></clipPath>
+    </defs>
+
+    <!-- anel fino em volta do círculo -->
+    <circle cx="350" cy="420" r="250" fill="none" stroke="#b4553a" stroke-width=".9" opacity=".7"/>
+    <!-- órbita pontilhada -->
+    <circle cx="350" cy="420" r="266" fill="none" stroke="#1f2340" stroke-width=".6" stroke-dasharray="1 7" opacity=".45"/>
+
+    <g clip-path="url(#disc)">
+      <!-- cometa -->
+      <g transform="translate(418 352) rotate(148)">
+        <path d="M -260 0 Q -130 -3 0 -4 L 0 4 Q -130 3 -260 0 Z" fill="url(#tail)" filter="url(#soft)" opacity=".9"/>
+        <path d="M -200 0 Q -100 -1 0 -1.2 L 0 1.2 Q -100 1 -200 0 Z" fill="url(#tail)"/>
+        <circle r="18" fill="url(#head)" filter="url(#glow)"/>
+        <circle r="3" fill="#fff"/>
+      </g>
+      <!-- constelação -->
+      <g stroke="rgba(246,239,226,.35)" stroke-width=".7" fill="none">
+        <polyline points="236,470 276,500 330,492 368,532 356,580"/>
+        <polyline points="330,492 316,446"/>
+      </g>
+      <g fill="#fbf3e4">
+        <circle cx="236" cy="470" r="2"/><circle cx="276" cy="500" r="1.5"/>
+        <circle cx="330" cy="492" r="2.4"/><circle cx="368" cy="532" r="1.7"/>
+        <circle cx="356" cy="580" r="2"/><circle cx="316" cy="446" r="1.4"/>
+      </g>
+    </g>
+
+    <!-- pequenas estrelas de quatro pontas no papel -->
+    <g fill="#b4553a">
+      <path d="M118 236 l2.2 7.8 7.8 2.2 -7.8 2.2 -2.2 7.8 -2.2 -7.8 -7.8 -2.2 7.8 -2.2z"/>
+      <path d="M590 640 l1.6 5.6 5.6 1.6 -5.6 1.6 -1.6 5.6 -1.6 -5.6 -5.6 -1.6 5.6 -1.6z"/>
+      <path d="M572 196 l1.2 4.2 4.2 1.2 -4.2 1.2 -1.2 4.2 -1.2 -4.2 -4.2 -1.2 4.2 -1.2z"/>
+    </g>
+  </svg>
+
+  <div class="top"><div class="l1">DANILSON CARDOSO</div></div>
+
+  <div class="bottom">
+    <div class="t1">Se o Céu Tivesse um Nome</div>
+    <div class="t2">seria o seu</div>
+    <div class="orn">✦</div>
+  </div>
+</div>
+
+<script>
+  let s = 7031;
+  const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const g = document.getElementById('c').getContext('2d');
+  g.scale(2, 2);
+  const cx = 350, cy = 420, R = 232;
+
+  // textura de papel
+  for (let i = 0; i < 14000; i++) {
+    g.fillStyle = `rgba(90,70,40,${rnd() * 0.05})`;
+    g.fillRect(rnd() * 700, rnd() * 1050, 1, 1);
+  }
+
+  // disco do céu
+  g.save();
+  g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.clip();
+  const lg = g.createLinearGradient(0, cy - R, 0, cy + R);
+  lg.addColorStop(0, '#0a0f27'); lg.addColorStop(.55, '#18204a'); lg.addColorStop(.82, '#4a3670'); lg.addColorStop(1, '#d98a6c');
+  g.fillStyle = lg; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+  const rg = g.createRadialGradient(cx, cy + R + 40, 0, cx, cy + R + 40, 220);
+  rg.addColorStop(0, 'rgba(255,200,140,.75)'); rg.addColorStop(1, 'rgba(255,200,140,0)');
+  g.fillStyle = rg; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+  for (let i = 0; i < 520; i++) {
+    const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * R;
+    const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+    const fade = Math.max(0, 1 - (y - (cy - R)) / (2 * R * 0.95));
+    const big = rnd() < 0.04;
+    const rad = big ? 0.9 + rnd() : 0.25 + rnd() * 0.55;
+    const al = (0.3 + rnd() * 0.7) * (0.2 + 0.8 * fade);
+    g.fillStyle = rnd() < .3 ? `rgba(255,226,190,${al})` : `rgba(232,238,255,${al})`;
+    g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+    if (big) {
+      const gg = g.createRadialGradient(x, y, 0, x, y, rad * 6);
+      gg.addColorStop(0, `rgba(255,245,225,${al * .35})`); gg.addColorStop(1, 'rgba(255,245,225,0)');
+      g.fillStyle = gg; g.beginPath(); g.arc(x, y, rad * 6, 0, Math.PI * 2); g.fill();
+    }
+  }
+  g.restore();
+</script>
+</body>
+</html>
