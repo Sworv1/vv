@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Capa 3 — Se o Céu Tivesse um Nome Seria o Seu</title>
+<style>
+  @font-face { font-family: "Cormorant"; font-weight: 300; font-style: italic; src: url(cormorant-garamond-latin-300-italic.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 400; font-style: normal; src: url(cormorant-garamond-latin-400-normal.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 500; font-style: normal; src: url(cormorant-garamond-latin-500-normal.woff2); }
+
+  @page { size: 140.0mm 210.0mm; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #000; }
+  .page { position: relative; width: 700px; height: 1050px; overflow: hidden; zoom: 0.755906; background: #000 url(foto-jeremy-thomas-unsplash.jpg) center / cover no-repeat; }
+  .cover {
+    position: absolute; left: 0px; top: 0px; width: 700px; height: 1050px;
+    font-family: "Cormorant", serif; color: #eef3f8;
+  }
+  /* escurece levemente o topo, para o nome do autor */
+  .cover::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0));
+  }
+  .author {
+    position: absolute; bottom: 58px; left: 0; right: 0; text-align: center;
+    font-weight: 500; font-size: 17px; letter-spacing: .5em; padding-left: .5em;
+    color: #a9bccd; text-shadow: 0 1px 10px rgba(0,0,0,.8);
+  }
+  .title { position: absolute; top: 800px; left: 0; right: 0; text-align: center; }
+  .l1 {
+    font-weight: 400; font-size: 25px; letter-spacing: .4em; padding-left: .4em; color: #dbe6f0;
+  }
+  .l3 {
+    margin-top: 4px; font-style: italic; font-weight: 300; font-size: 86px; line-height: 1.05;
+    color: #f7fbff; text-shadow: 0 0 30px rgba(150,200,240,.35);
+  }
+  .credit {
+    position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
+    font-size: 9px; letter-spacing: .08em; color: rgba(255,255,255,.28);
+  }
+</style>
+</head>
+<body>
+<div class="page"><div class="cover" id="cover">
+  <div class="author">DANILSON CARDOSO</div>
+  <div class="title">
+    <div class="l1">SE O CÉU TIVESSE UM NOME</div>
+    <div class="l3">seria o seu</div>
+  </div>
+</div></div>
+</body>
+</html>
