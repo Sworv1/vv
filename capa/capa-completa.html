@@ -10,6 +10,8 @@
   (ex.: capa-completa.html?lombada=5.2&orelha=90)
 -->
 <style>
+  @font-face { font-family: "Cormorant"; font-weight: 600; font-style: italic; src: url(cormorant-garamond-latin-600-italic.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 700; font-style: normal; src: url(cormorant-garamond-latin-700-normal.woff2); }
   @font-face { font-family: "Cormorant"; font-weight: 600; font-style: normal; src: url(cormorant-garamond-latin-600-normal.woff2); }
   @font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; src: url(cormorant-garamond-latin-500-italic.woff2); }
   @font-face { font-family: "Cormorant"; font-weight: 300; font-style: italic; src: url(cormorant-garamond-latin-300-italic.woff2); }
@@ -68,9 +70,9 @@
   }
   .front { position: absolute; top: var(--b); left: var(--x-front); width: 700px; height: 1050px; text-align: center; }
   .f-title { position: absolute; top: 786px; left: 0; right: 0; }
-  .l1 { font-style: italic; font-weight: 500; font-size: 66px; line-height: 1.12; letter-spacing: 0; color: #f7fbff; }
-  .l3 { margin-top: 0; font-style: italic; font-weight: 500; font-size: 66px; line-height: 1.12; color: #f7fbff; }
-  .f-author { position: absolute; bottom: 58px; left: 0; right: 0; font-weight: 600; font-size: 21px; letter-spacing: .3em; padding-left: .3em; color: #f3f8fc; }
+  .l1 { font-style: italic; font-weight: 600; font-size: 66px; line-height: 1.12; letter-spacing: 0; color: #f7fbff; }
+  .l3 { margin-top: 0; font-style: italic; font-weight: 600; font-size: 66px; line-height: 1.12; color: #f7fbff; }
+  .f-author { position: absolute; bottom: 58px; left: 0; right: 0; font-weight: 700; font-size: 21px; letter-spacing: .3em; padding-left: .3em; color: #f3f8fc; }
 
   /* ---------- orelhas ---------- */
   .flap { position: absolute; top: var(--b); width: var(--o); height: 1050px; }
