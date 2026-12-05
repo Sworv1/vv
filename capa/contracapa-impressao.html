@@ -10,17 +10,14 @@
   @font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; src: url(cormorant-garamond-latin-500-italic.woff2); }
 
   :root { --b: 15px; --z: 1; }
-  @page { size: 146.0mm 216.0mm; margin: 0; }
   html, body { margin: 0; padding: 0; background: #000; }
   .page { position: relative; width: calc(700px + 2 * var(--b)); height: calc(1050px + 2 * var(--b)); overflow: hidden; background: #000; zoom: var(--z); }
 
-  /* céu da foto, espelhado, só no alto, a desaparecer no preto */
+  /* céu da foto, espelhado e esmaecido, já pronto numa só imagem (contracapa-fundo.jpg).
+     A imagem cobre a contracapa com sangria (730 x 1080); sem sangria, mostra-se o recorte central. */
   .sky {
-    position: absolute; inset: 0;
-    background: url(foto-jeremy-thomas-unsplash.jpg) center top / cover no-repeat;
-    transform: scaleX(-1);
-    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 22%, rgba(0,0,0,0) 44%);
-            mask-image: linear-gradient(180deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 22%, rgba(0,0,0,0) 44%);
+    position: absolute; left: calc(var(--b) - 15px); top: calc(var(--b) - 15px); width: 730px; height: 1080px;
+    background: url(contracapa-fundo.jpg) 0 0 / 730px 1080px no-repeat;
   }
 
   .back {
