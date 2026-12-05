@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Contracapa — Se o Céu Tivesse um Nome Seria o Seu</title>
+<style>
+  @font-face { font-family: "Cormorant"; font-weight: 400; font-style: normal; src: url(cormorant-garamond-latin-400-normal.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 400; font-style: italic; src: url(cormorant-garamond-latin-400-italic.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 500; font-style: normal; src: url(cormorant-garamond-latin-500-normal.woff2); }
+  @font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; src: url(cormorant-garamond-latin-500-italic.woff2); }
+
+  /*PAGE*/
+  html, body { margin: 0; padding: 0; background: #000; }
+  .page { position: relative; width: calc(700px + 2 * var(--b)); height: calc(1050px + 2 * var(--b)); overflow: hidden; background: #000; zoom: var(--z); }
+
+  /* céu da foto, espelhado, só no alto, a desaparecer no preto */
+  .sky {
+    position: absolute; inset: 0;
+    background: url(foto-jeremy-thomas-unsplash.jpg) center top / cover no-repeat;
+    transform: scaleX(-1);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 22%, rgba(0,0,0,0) 44%);
+            mask-image: linear-gradient(180deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 22%, rgba(0,0,0,0) 44%);
+  }
+
+  .back {
+    position: absolute; left: var(--b); top: var(--b); width: 700px; height: 1050px;
+    font-family: "Cormorant", serif; color: #dbe6f0;
+  }
+  .quote {
+    position: absolute; top: 300px; left: 92px; right: 92px; text-align: center;
+    font-style: italic; font-weight: 400; font-size: 31px; line-height: 1.32; color: #f3f8fc;
+  }
+  .rule { position: absolute; top: 478px; left: 50%; width: 46px; margin-left: -23px; height: 1px; background: rgba(219,230,240,.45); }
+  .text {
+    position: absolute; top: 518px; left: 96px; right: 96px;
+    font-size: 18.5px; line-height: 1.55; text-align: justify; hyphens: auto; color: #c9d6e2;
+  }
+  .text p { margin: 0; }
+  .text .sig { margin-top: 14px; text-align: right; font-style: italic; color: #dbe6f0; }
+
+  .author {
+    position: absolute; bottom: 70px; left: 70px;
+    font-weight: 500; font-size: 15px; letter-spacing: .45em; color: #a9bccd;
+  }
+  .credit {
+    position: absolute; bottom: 52px; left: 70px;
+    font-size: 11px; letter-spacing: .06em; color: rgba(169,188,205,.6);
+  }
+  /* área reservada ao código de barras / ISBN (vazia) */
+  .barcode { position: absolute; right: 60px; bottom: 46px; width: 170px; height: 100px; }
+  .show-guides .barcode { outline: 1px dashed rgba(255,255,255,.35); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sky"></div>
+  <div class="back">
+    <div class="quote">“Viver pode ser complicado, mas amar-te<br>é a equação mais simples e perfeita<br>da matemática da vida.”</div>
+    <div class="rule"></div>
+    <div class="text">
+      <p>Querido leitor, este é um simples livro, nascido das inquietações de um homem que percorreu as várias camadas do amor, na dúvida que é própria de quem ama sem certezas, entre as tintas de quadros que falam e versos que ecoam. O amor, como a paz, tornou-se infinito, como um horizonte que nunca se alcança, mas que nos guia, sem pedir nada em troca. Só os puros de coração entenderão o mistério da paixão de Cristo, aquele amor imenso que transcende a razão e se oferece ao mundo como a promessa de um novo amanhecer. Abra, então, o seu coração, e mergulhe nesse universo de fé e de enigmas, onde o amor é mais do que um sentimento – é uma revelação.</p>
+    </div>
+    <div class="author">DANILSON CARDOSO</div>
+    <div class="credit">Foto da capa: Jeremy Thomas / Unsplash</div>
+    <div class="barcode"></div>
+  </div>
+</div>
+</body>
+</html>
