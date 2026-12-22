@@ -5,7 +5,7 @@
 <title>Capa completa — Se o Céu Tivesse um Nome Seria o Seu</title>
 <!--
   Capa completa: sangria | orelha | contracapa | lombada | frente | orelha | sangria
-  Escala do desenho: 5 px = 1 mm. Livro 140 x 210 mm, sangria 3 mm.
+  Escala do desenho: 5 px = 1 mm. Livro A5, 148 x 210 mm, sangria 3 mm.
   Largura da lombada em mm: ?lombada=4   Largura de cada orelha em mm: ?orelha=80
   (ex.: capa-completa.html?lombada=5.2&orelha=90)
 -->
@@ -21,27 +21,27 @@
   @font-face { font-family: "Cormorant"; font-weight: 500; font-style: normal; src: url(cormorant-garamond-latin-500-normal.woff2); }
 
   :root { --b: 15px; --s: 20px; --o: 400px; --z: 0.755906;
-          --x-back: calc(var(--b) + var(--o)); --x-spine: calc(var(--x-back) + 700px);
-          --x-front: calc(var(--x-spine) + var(--s)); --x-flapr: calc(var(--x-front) + 700px); }
+          --x-back: calc(var(--b) + var(--o)); --x-spine: calc(var(--x-back) + 740px);
+          --x-front: calc(var(--x-spine) + var(--s)); --x-flapr: calc(var(--x-front) + 740px); }
   html, body { margin: 0; padding: 0; background: #000; }
   .wrap {
     position: relative; overflow: hidden; background: #000; zoom: var(--z);
-    width: calc(2 * var(--b) + 2 * var(--o) + 1400px + var(--s)); height: calc(2 * var(--b) + 1050px);
+    width: calc(2 * var(--b) + 2 * var(--o) + 1480px + var(--s)); height: calc(2 * var(--b) + 1050px);
     font-family: "Cormorant", serif; color: #dbe6f0;
   }
   body.screen .wrap { zoom: 1; }
 
   /* ---------- contracapa ---------- */
   .back-sky {
-    position: absolute; left: calc(var(--x-back) - 15px); top: calc(var(--b) - 15px); width: 715px; height: 1080px;
-    background: url(contracapa-fundo.jpg) 0 0 / 730px 1080px no-repeat;
+    position: absolute; left: calc(var(--x-back) - 15px); top: calc(var(--b) - 15px); width: 755px; height: 1080px;
+    background: url(contracapa-fundo.jpg) 0 0 / 770px 1080px no-repeat;
   }
-  .back { position: absolute; left: var(--x-back); top: var(--b); width: 700px; height: 1050px; }
+  .back { position: absolute; left: var(--x-back); top: var(--b); width: 740px; height: 1050px; }
   .quote {
     position: absolute; top: 300px; left: 92px; right: 92px; text-align: center;
     font-style: italic; font-size: 31px; line-height: 1.32; color: #f3f8fc;
   }
-  .rule { position: absolute; top: 478px; left: 327px; width: 46px; height: 1px; background: rgba(219,230,240,.45); }
+  .rule { position: absolute; top: 478px; left: 347px; width: 46px; height: 1px; background: rgba(219,230,240,.45); }
   .text {
     position: absolute; top: 518px; left: 96px; right: 96px;
     font-size: 18.5px; line-height: 1.55; text-align: justify; hyphens: auto; color: #c9d6e2;
@@ -66,10 +66,10 @@
 
   /* ---------- frente ---------- */
   .front-photo {
-    position: absolute; top: 0; left: var(--x-front); width: 715px; height: 100%;
-    background: #000 url(foto-jeremy-thomas-unsplash.jpg) right center / 730px auto no-repeat;
+    position: absolute; top: 0; left: var(--x-front); width: 755px; height: 100%;
+    background: #000 url(foto-jeremy-thomas-unsplash.jpg) right bottom / 770px auto no-repeat;
   }
-  .front { position: absolute; top: var(--b); left: var(--x-front); width: 700px; height: 1050px; text-align: center; }
+  .front { position: absolute; top: var(--b); left: var(--x-front); width: 740px; height: 1050px; text-align: center; }
   .f-title { position: absolute; top: 786px; left: 0; right: 0; }
   .l1 { font-style: italic; font-weight: 700; font-size: 66px; line-height: 1.12; letter-spacing: 0; color: #f7fbff; }
   .l3 { margin-top: 0; font-style: italic; font-weight: 700; font-size: 66px; line-height: 1.12; color: #f7fbff; }
@@ -167,7 +167,7 @@
   r.setProperty('--o', (ore * 5) + 'px');
   // letra da lombada: cerca de 45% da largura, entre 8 e 16 px (1,6–3,2 mm)
   r.setProperty('--fs', Math.max(8, Math.min(16, mm * 5 * 0.45)) + 'px');
-  const W = 3 + ore + 140 + mm + 140 + ore + 3, H = 216;
+  const W = 3 + ore + 148 + mm + 148 + ore + 3, H = 216;
   const st = document.createElement('style');
   st.textContent = `@page { size: ${W}mm ${H}mm; margin: 0; }`;
   document.head.appendChild(st);

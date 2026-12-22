@@ -8,11 +8,11 @@ const S = parseFloat(mm) * 5;
 const ore = process.argv[3] || '80';
 const O = parseFloat(ore) * 5;
 const jobs = [
-  ['capa3-impressao.html', 'capa3-impressao-com-sangria.pdf', 730, 1080],
-  ['capa3-impressao-sem-sangria.html', 'capa3-impressao-sem-sangria.pdf', 700, 1050],
-  ['contracapa-impressao.html', 'contracapa-impressao-com-sangria.pdf', 730, 1080],
-  ['contracapa-impressao-sem-sangria.html', 'contracapa-impressao-sem-sangria.pdf', 700, 1050],
-  [`capa-completa.html?lombada=${mm}&orelha=${ore}&tela`, `capa-completa-impressao-lombada-${mm}mm-orelhas-${ore}mm.pdf`, 1430 + S + 2 * O, 1080],
+  ['capa3-impressao.html', 'capa3-impressao-com-sangria.pdf', 770, 1080],
+  ['capa3-impressao-sem-sangria.html', 'capa3-impressao-sem-sangria.pdf', 740, 1050],
+  ['contracapa-impressao.html', 'contracapa-impressao-com-sangria.pdf', 770, 1080],
+  ['contracapa-impressao-sem-sangria.html', 'contracapa-impressao-sem-sangria.pdf', 740, 1050],
+  [`capa-completa.html?lombada=${mm}&orelha=${ore}&tela`, `capa-completa-impressao-lombada-${mm}mm-orelhas-${ore}mm.pdf`, 1510 + S + 2 * O, 1080],
 ];
 (async () => {
   const b = await chromium.launch();
